@@ -476,11 +476,11 @@ looking at": the page stays in use.
   keys highlight one again.
   *Why:* while an option is highlighted, some screen readers stop reading
   what is deleted or where the cursor moves.
-- **A menu opened with a click highlights no option.** Opening a menu or a
-  list of options moves focus to its first option, but only the keyboard
-  shows it there: the focus ring and the highlight. With the pointer, the
-  highlight follows the pointer. An option whose fly-out is open stays
-  highlighted.
+- **Only the keyboard highlights the first option.** Opening a menu or a
+  list of options moves focus to its first option. Opened with the keyboard,
+  that option shows the focus ring and the highlight. Opened with a click,
+  it shows neither, and the highlight follows the pointer. An option whose
+  fly-out is open stays highlighted.
   *Why:* a highlighted first option, with the pointer elsewhere, looks as if
   the list were already pointing at it.
 - **An option in a list or a menu holds only text and icons.** A row that
