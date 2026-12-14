@@ -176,6 +176,10 @@ title and a sentence on one side, the one thing to do on the other.
   and a consistent place is easier to find.
 - **A row's menu is named after its row** ("Actions for enp1s0"), behind the
   same horizontal dots everywhere.
+- **In a menu, icons go on every option or on none.** They help sighted users
+  see how actions in different places relate, such as the device menu and
+  the device panel in storage. Every option keeps its text, and screen
+  readers don't hear the icons.
 - **No sticky action bar.** The actions belong to the form they submit.
 - **The order of buttons inside forms and dialogs is still to be agreed.**
 
@@ -374,8 +378,20 @@ looking at": the page stays in use.
 
 ## Tables and lists
 
-- **Rows highlight on hover and on keyboard focus**, but they don't pretend to
-  be links.
+- **Rows highlight on hover, on keyboard focus inside them and while their
+  menu is open**, but they don't pretend to be links. Focus left behind by a
+  click doesn't highlight a row.
+  *Why:* a clicked row that stayed highlighted looked selected, while the
+  dialog's button still acted on another one.
+- **A selected row looks selected:** a tint, and a bar at its start in the
+  color of the primary action, the one that will act on it. The highlight is
+  fainter than the tint, and hovering a selected row keeps its look. The
+  item whose side panel is open looks the same. The checked radio or
+  checkbox is still the state screen readers hear, and the look only backs
+  it.
+  *Why:* when only the highlight had a color, the row under the pointer
+  stood out more than the one the user had picked. The bar still tells them
+  apart where tints can't, in dark themes and in high contrast.
 - **In a list with a side panel, a row opens it through a real link on the
   item's name** *(playground)*, stretched over the row, never through a click
   handler on the row. The row's menu keeps its own Tab stop, and the open
@@ -460,6 +476,13 @@ looking at": the page stays in use.
   keys highlight one again.
   *Why:* while an option is highlighted, some screen readers stop reading
   what is deleted or where the cursor moves.
+- **A menu opened with a click highlights no option.** Opening a menu or a
+  list of options moves focus to its first option, but only the keyboard
+  shows it there: the focus ring and the highlight. With the pointer, the
+  highlight follows the pointer. An option whose fly-out is open stays
+  highlighted.
+  *Why:* a highlighted first option, with the pointer elsewhere, looks as if
+  the list were already pointing at it.
 - **An option in a list or a menu holds only text and icons.** A row that
   needs its own buttons belongs in a grid, not in a list.
   *Why:* a button inside an option breaks moving through the list, with the
@@ -526,6 +549,11 @@ How Agama writes its text, and where its wording rules come from, has
 - **Products restyle through a fixed set of roles,** and only those. A role a
   product leaves unset changes nothing. High contrast always wins over
   branding.
+- **A role colors one kind of thing.** The highlight of a row has a role of
+  its own, apart from the hover of the buttons and menu items inside it.
+  *Why:* when rows borrowed the hover of buttons, a product could not color
+  one without the other, and a row with its menu open came out in the same
+  color as the hovered menu item.
 - **The right theme applies from the first paint,** with no flash of the wrong
   colors.
 - **How loud something looks matches how much it matters.** Values read far
