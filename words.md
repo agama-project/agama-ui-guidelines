@@ -85,10 +85,31 @@ plainer word lacks. So Agama names what actually happens instead:
   it adds noise, shows one action twice, can drift out of sync, or makes a
   screen reader say the same thing twice. No intro paragraph restates the
   table below it.
-- **Error messages say what is wrong with that field,** next to it, and are
-  tied to it so a screen reader reads them with the field. "Required" and
-  "wrong format" are different messages, and a format error shows an example
-  ("e.g. 20 GiB"). The label, the help and the errors use the same word.
+- **Error messages say what is wrong with that field and how to fix it,**
+  next to it, and are tied to it so a screen reader reads them with the
+  field. An error takes the place of the help
+  ([Forms](structure.md#forms)), so it has to stand on its own:
+  - **Start with what the value must be,** without naming the field: "Must
+    be 64 characters or fewer.", "Must not have two dots in a row."
+    *Why:* the error always sits under its field and is read after its
+    label. GOV.UK starts its errors with the field name because they also
+    show in a summary at the top of the page, far from the fields.
+  - **An empty field says "Must not be empty.",** a single value or a list
+    alike. It reads like the other errors and also covers a value cleared on
+    purpose. "(optional)" already marks what may stay empty.
+  - **No "valid" or "invalid":** "Must be an IPv6 address.", not "Must be a
+    valid IPv6 address.".
+    *Why:* a value that is not a valid IPv6 address is not an IPv6 address
+    at all, so the word adds nothing.
+  - **A format error shows an example,** the one the help had: "Must be a
+    size with a unit, like 20 GiB."
+  - **One rule per message,** no "X, or Y" combinations, so each message
+    names only what the user did.
+  - **Limits name the allowed value:** "Must be 64 characters or fewer.",
+    "Must be between 4 and 30 seconds."
+  - **A full sentence, with a period.**
+
+  The label, the help and the errors use the same word.
 - **A control's accessible name includes its visible label, word for word,**
   so voice control finds it by what the user sees. Added context, such as
   "Hostname" in "Hostname mode", goes around the label, never in place of
@@ -126,8 +147,9 @@ plainer word lacks. So Agama names what actually happens instead:
 SUSE style guide [Biases and inclusiveness][suse-bias],
 [Capitalization of headings and titles][suse-capitalization] and
 [User interface items][suse-ui]; PatternFly [Punctuation][pf-punctuation].
-See also Sara Soueidan on [text labels][ss-labels], and GOV.UK on
-[writing for user interfaces][govuk-ui-writing] and [numbers][govuk-numbers].
+See also Sara Soueidan on [text labels][ss-labels]; GOV.UK on
+[writing for user interfaces][govuk-ui-writing] and [numbers][govuk-numbers];
+and the GOV.UK Design System on [error messages][govuk-error-message].
 
 [1.3.3]: https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html "Sensory Characteristics"
 [2.4.4]: https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html "Link Purpose (In Context)"
@@ -135,6 +157,7 @@ See also Sara Soueidan on [text labels][ss-labels], and GOV.UK on
 [3.1.2]: https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html "Language of Parts"
 [3.3.1]: https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html "Error Identification"
 [3.3.3]: https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html "Error Suggestion"
+[govuk-error-message]: https://design-system.service.gov.uk/components/error-message/ "GOV.UK Design System: Error message"
 [govuk-numbers]: https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/#numbers "GOV.UK A to Z style guide: Numbers"
 [govuk-ui-writing]: https://www.gov.uk/service-manual/design/writing-for-user-interfaces "GOV.UK Service Manual: Writing for user interfaces"
 [ini-abort]: https://inclusivenaming.org/word-lists/tier-1/abort/ "Inclusive Naming Initiative: abort"

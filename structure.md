@@ -227,6 +227,21 @@ The rest of this section is about forms.
   screen reader reads it with the field. No examples that repeat the default
   value. Help that changes as the user types, such as "XFS will be used for
   /home", is read with the field too, not announced.
+- **An error takes the place of the help.** A field shows one message under
+  it: the help, or the error while there is one. When the help is the rule
+  that was broken, the help itself becomes the error. Each error stands on
+  its own, as [Words](words.md#agamas-own-rules) explains.
+  *Why:* stacked, the help and the error often say the same rule twice.
+
+  ```text
+  Before submitting           With an error              The help was the rule
+
+  Gateway                     Gateway                    Name
+  [               ]           [ 192.168.1     ]          [ my_host       ]
+  E.g., 192.168.1.1           (!) Must be an IPv4        (!) Use only letters,
+                                  address, like              digits, hyphens
+                                  192.168.1.1.               and dots.
+  ```
 - **Short facts go in place, not behind an info icon.** A tooltip on static
   text can't be reached with the keyboard. If an explanation needs a popover,
   its trigger is a real button.
