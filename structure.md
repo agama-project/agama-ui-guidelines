@@ -490,6 +490,15 @@ looking at": the page stays in use.
   keys highlight one again.
   *Why:* while an option is highlighted, some screen readers stop reading
   what is deleted or where the cursor moves.
+- **A combobox that only takes its options clears text that matches none of
+  them when focus leaves.**
+  *Why:* that text is a search, not a value, and the field should show only
+  what the form will submit. This follows the default behavior of
+  [React Aria's ComboBox][ra-combobox-component] and
+  [MUI's Autocomplete][mui-autocomplete], which both discard uncommitted
+  input when custom values are not allowed. GOV.UK's
+  [accessible-autocomplete][govuk-autocomplete] keeps the text and reports it
+  on submit, which would mean validating something the form does not hold.
 - **Only the keyboard highlights the first option.** Opening a menu or a
   list of options moves focus to its first option. Opened with the keyboard,
   that option shows the focus ring and the highlight. Opened with a click,
@@ -703,7 +712,10 @@ Then try it with the keyboard alone, with a screen reader, and at 400% zoom.
 [pf-label]: https://www.patternfly.org/components/label/design-guidelines "PatternFly Label design guidelines"
 [pf-modal]: https://www.patternfly.org/components/modal/design-guidelines "PatternFly Modal design guidelines"
 [pf-tooltip]: https://www.patternfly.org/components/tooltip/design-guidelines "PatternFly Tooltip design guidelines"
+[govuk-autocomplete]: https://github.com/alphagov/accessible-autocomplete "GOV.UK accessible-autocomplete"
+[mui-autocomplete]: https://mui.com/material-ui/api/autocomplete/#autocomplete-prop-clearOnBlur "MUI Autocomplete clearOnBlur"
 [ra-combobox]: https://react-aria.adobe.com/blog/building-a-combobox "Creating an accessible autocomplete experience"
+[ra-combobox-component]: https://react-aria.adobe.com/ComboBox "React Aria ComboBox"
 [ra-forms]: https://react-aria.adobe.com/forms "React Aria Forms"
 [ra-listbox]: https://react-aria.adobe.com/ListBox "React Aria ListBox"
 [ra-toast]: https://react-aria.adobe.com/Toast "React Aria Toast"
