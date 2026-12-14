@@ -96,6 +96,20 @@ plainer word lacks. So Agama names what actually happens instead:
 - **Plain words, not symbols or internals.** "At least 5 GiB", not "≥". No
   internal names ("space policy"). Outcomes rather than mechanisms. Never
   "the control below".
+- **Simplified English in labels and actions, full sentences in
+  explanations.** Buttons, menu entries, column headers and table cells drop
+  the words that carry no meaning, such as articles: "Add connection", not
+  "Add a connection". Descriptions, help and messages are full sentences.
+  *Why:* a label is read at a glance, and an explanation is read to be
+  understood. GOV.UK's [writing for user interfaces][govuk-ui-writing] says
+  the same: "Do not follow strict grammar conventions if it makes things
+  clearer not to."
+- **Counts are always digits, even 1:** "1 partition", "2 partitions", "Up to
+  3 partitions". Never "A partition" or "Some partitions".
+  *Why:* a count in a table is compared down the column, and a mix of words
+  and digits hides that the values are the same kind. GOV.UK's
+  [style guide][govuk-numbers] writes "one" in prose, but uses the numeral in
+  "another situation where using the numeral makes more sense".
 - **Text in another language is marked with its language,** such as each
   entry in the language list.
 - **Sentence case.** Whole sentences, never stitched together from pieces.
@@ -112,7 +126,8 @@ plainer word lacks. So Agama names what actually happens instead:
 SUSE style guide [Biases and inclusiveness][suse-bias],
 [Capitalization of headings and titles][suse-capitalization] and
 [User interface items][suse-ui]; PatternFly [Punctuation][pf-punctuation].
-See also Sara Soueidan on [text labels][ss-labels].
+See also Sara Soueidan on [text labels][ss-labels], and GOV.UK on
+[writing for user interfaces][govuk-ui-writing] and [numbers][govuk-numbers].
 
 [1.3.3]: https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html "Sensory Characteristics"
 [2.4.4]: https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html "Link Purpose (In Context)"
@@ -120,6 +135,8 @@ See also Sara Soueidan on [text labels][ss-labels].
 [3.1.2]: https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html "Language of Parts"
 [3.3.1]: https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html "Error Identification"
 [3.3.3]: https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html "Error Suggestion"
+[govuk-numbers]: https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/#numbers "GOV.UK A to Z style guide: Numbers"
+[govuk-ui-writing]: https://www.gov.uk/service-manual/design/writing-for-user-interfaces "GOV.UK Service Manual: Writing for user interfaces"
 [ini-abort]: https://inclusivenaming.org/word-lists/tier-1/abort/ "Inclusive Naming Initiative: abort"
 [ini-framework]: https://inclusivenaming.org/handbook/evaluation-framework/ "Inclusive Naming Initiative: Evaluation framework"
 [ini-lists]: https://inclusivenaming.org/word-lists/ "Inclusive Naming Initiative: Word lists"
