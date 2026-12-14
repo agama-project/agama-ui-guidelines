@@ -12,7 +12,8 @@ The shape of the interface, and the reason behind each part. It applies
 - [Pages](#pages): a standard or a minimal layout, one title per page with
   sections below it, and no Back button.
 - [Where actions go](#where-actions-go): each action sits next to what it
-  affects. Cancel never asks, and only writing to the disks asks to confirm.
+  affects. Accept and Cancel go back, Cancel never asks, and only writing to
+  the disks asks to confirm.
 - [Forms](#forms): a form sends its settings only when it is submitted.
 - [Pages, side panels and dialogs](#pages-side-panels-and-dialogs): chosen by
   what the user does. A side panel shows details next to the list, a dialog
@@ -24,8 +25,7 @@ The shape of the interface, and the reason behind each part. It applies
   says why it is empty, and one place makes the announcements.
 - [Keyboard and focus](#keyboard-and-focus): the arrow keys move around,
   Enter or Space picks, and focus never jumps on its own.
-- [Words](#words): buttons say what they do, reports what will happen, links
-  where they go, all in plain words that translate well.
+- [Words](#words): they have [their own page](words.md).
 - [Appearance](#appearance): how loud something looks matches how much it
   matters, a status is said in words that screen readers read too, with
   color only backing them, and contrast is AA.
@@ -155,7 +155,14 @@ title and a sentence on one side, the one thing to do on the other.
 | One item in a list | In that row's menu | Edit, Delete |
 | Nothing on this page, or rarely needed | "More options" in the header | Download logs |
 
-- **Cancel goes back, and never asks:** it already means "discard".
+- **Accept and Cancel both go back** to the page the user came from. When
+  there is no earlier page in the installer, such as after opening the form
+  from a link, they go up to the summary instead and replace the form in the
+  history, so Back does not return to it. No "saved" message: the page the
+  user lands on shows the saved values.
+  *Why:* once saved, the user is done with the form, and leaving it by hand
+  is one more step for nothing.
+- **Cancel never asks:** it already means "discard".
 - **Ask only before writing to the disks:** installing, or formatting a DASD
   now. The confirm button says what it does ("Format now") and uses the danger
   style.
@@ -177,6 +184,10 @@ title and a sentence on one side, the one thing to do on the other.
   and a consistent place is easier to find.
 - **A row's menu is named after its row** ("Actions for enp1s0"), behind the
   same horizontal dots everywhere.
+- **In a menu, icons go on every option or on none.** They help sighted users
+  see how actions in different places relate, such as the device menu and
+  the device panel in storage. Every option keeps its text, and screen
+  readers don't hear the icons.
 - **No sticky action bar.** The actions belong to the form they submit.
 - **The order of buttons inside forms and dialogs is still to be agreed.**
 
@@ -303,7 +314,12 @@ Pick the control by the choice it offers:
 | One of hundreds | Searchable select |
 | Several free values | Multi-value text field |
 | Several from a known list | Multi-select |
-| One of two or three weighty options | Radios, each with its consequence on one line |
+| One of two or three weighty options, in a list that will not grow | Radios, each with its consequence on one line |
+
+*Why radios only for a list that will not grow:* radios show every option
+at once, so each new one makes the form longer. A list expected to grow,
+such as the encryption methods, is a dropdown from the start, with a short
+description under each option.
 
 How visible a field should be depends on how many people need it. Pick the
 first level that fits:
@@ -375,8 +391,20 @@ looking at": the page stays in use.
 
 ## Tables and lists
 
-- **Rows highlight on hover and on keyboard focus**, but they don't pretend to
-  be links.
+- **Rows highlight on hover, on keyboard focus inside them and while their
+  menu is open**, but they don't pretend to be links. Focus left behind by a
+  click doesn't highlight a row.
+  *Why:* a clicked row that stayed highlighted looked selected, while the
+  dialog's button still acted on another one.
+- **A selected row looks selected:** a tint, and a bar at its start in the
+  color of the primary action, the one that will act on it. The highlight is
+  fainter than the tint, and hovering a selected row keeps its look. The
+  item whose side panel is open looks the same. The checked radio or
+  checkbox is still the state screen readers hear, and the look only backs
+  it.
+  *Why:* when only the highlight had a color, the row under the pointer
+  stood out more than the one the user had picked. The bar still tells them
+  apart where tints can't, in dark themes and in high contrast.
 - **In a list with a side panel, a row opens it through a real link on the
   item's name** *(playground)*, stretched over the row, never through a click
   handler on the row. The row's menu keeps its own Tab stop, and the open
@@ -414,8 +442,9 @@ looking at": the page stays in use.
   on its own, it never holds the only copy of an error or the only way to do
   something. It stays at least five seconds, waits while the pointer or the
   focus is on it, and can be closed.
-- **A form that stays open after saving says so,** telling "saved" apart from
-  "nothing changed". The message goes away on the next edit.
+- **Saving shows no message.** The form goes back
+  ([Where actions go](#where-actions-go)), and the page it lands on shows the
+  saved values.
 - **Recomputing part of a form keeps the old content on screen.** Any loading
   stays inside that part.
 - **When a choice can't apply to an item, the item says what happens instead,
@@ -470,6 +499,13 @@ looking at": the page stays in use.
   input when custom values are not allowed. GOV.UK's
   [accessible-autocomplete][govuk-autocomplete] keeps the text and reports it
   on submit, which would mean validating something the form does not hold.
+- **Only the keyboard highlights the first option.** Opening a menu or a
+  list of options moves focus to its first option. Opened with the keyboard,
+  that option shows the focus ring and the highlight. Opened with a click,
+  it shows neither, and the highlight follows the pointer. An option whose
+  fly-out is open stays highlighted.
+  *Why:* a highlighted first option, with the pointer elsewhere, looks as if
+  the list were already pointing at it.
 - **An option in a list or a menu holds only text and icons.** A row that
   needs its own buttons belongs in a grid, not in a list.
   *Why:* a button inside an option breaks moving through the list, with the
@@ -526,53 +562,8 @@ See also React Aria on [building a combobox][ra-combobox] and
 
 ## Words
 
-- **Short labels inside a form, full ones on their own.** "Name", not
-  "Connection name", inside a connection form. Breadcrumbs, links and row
-  buttons name their object: "Edit connection", "Configure sda".
-- **Controls instruct, reports describe:** "Delete" on the button, "To be
-  deleted" in the report, never worded as already done. Each act has one verb
-  and one noun everywhere ("actions", never "changes").
-- **A link is named after where it goes,** not after what it reports: "Go to
-  storage settings" on an alert about storage, not "Invalid settings". Danger
-  color goes on the statement, not on the link.
-- **A control that shows more names what it shows:** "Show technical
-  details", "Show 3 subvolume actions". Avoid a bare "Show more" wherever
-  possible: a screen reader user moving from control to control hears it
-  with no context, and can't tell several of them apart.
-- **Every place a sentence names is a link to it,** like "Uses" and "Used by"
-  between devices.
-- **Repeat only when it helps:** to keep the user oriented (a side panel
-  repeats the name of its row), to spare remembering (a summary in the list,
-  the details in the panel), or for a different task. Repetition hurts when
-  it adds noise, shows one action twice, can drift out of sync, or makes a
-  screen reader say the same thing twice. No intro paragraph restates the
-  table below it.
-- **Error messages say what is wrong with that field,** next to it, and are
-  tied to it so a screen reader reads them with the field. "Required" and
-  "wrong format" are different messages, and a format error shows an example
-  ("e.g. 20 GiB"). The label, the help and the errors use the same word.
-- **A control's accessible name includes its visible label, word for word,**
-  so voice control finds it by what the user sees. Added context, such as
-  "Hostname" in "Hostname mode", goes around the label, never in place of
-  it.
-- **Plain words, not symbols or internals.** "At least 5 GiB", not "≥". No
-  internal names ("space policy"). Outcomes rather than mechanisms. Never
-  "the control below".
-- **Text in another language is marked with its language,** such as each
-  entry in the language list.
-- **Sentence case.** Whole sentences, never stitched together from pieces.
-- **Titles don't end in a period.** Headings, dialog titles and alert titles
-  alike. A question mark stays when it matters.
-- **A note for translators on every string:** what it is, and where it shows
-  up.
-- **A string freeze is never dodged by reusing a string from another
-  context.** A string is reused only where it means the same thing in the
-  same place. New text waits, tracked as a follow-up, and strings that will be
-  needed are reserved early.
-
-*Standards:* WCAG [1.3.3], [2.4.4], [2.5.3], [3.1.2], [3.3.1], [3.3.3];
-PatternFly [Punctuation][pf-punctuation]. See also Sara Soueidan on
-[text labels][ss-labels].
+How Agama writes its text, and where its wording rules come from, has
+[its own page](words.md).
 
 ## Appearance
 
@@ -581,6 +572,11 @@ PatternFly [Punctuation][pf-punctuation]. See also Sara Soueidan on
 - **Products restyle through a fixed set of roles,** and only those. A role a
   product leaves unset changes nothing. High contrast always wins over
   branding.
+- **A role colors one kind of thing.** The highlight of a row has a role of
+  its own, apart from the hover of the buttons and menu items inside it.
+  *Why:* when rows borrowed the hover of buttons, a product could not color
+  one without the other, and a row with its menu open came out in the same
+  color as the hovered menu item.
 - **The right theme applies from the first paint,** with no flash of the wrong
   colors.
 - **How loud something looks matches how much it matters.** Values read far
@@ -600,10 +596,13 @@ PatternFly [Punctuation][pf-punctuation]. See also Sara Soueidan on
   the brand changes.
 - **Contrast is AA:** 4.5:1 for text, and 3:1 for large text and for the
   icons, borders and focus rings needed to see a control or its state. Muted
-  and disabled text get 4.5:1 too, which is stricter than WCAG asks. High
-  contrast is PatternFly's AAA theme, and no branding overrides it.
+  and disabled text get 4.5:1 too, which is stricter than WCAG asks. The
+  ratio holds on every background the text can sit on, the highlight of a
+  hovered, focused or selected row included. High contrast is PatternFly's
+  AAA theme, and no branding should override it.
   *Why:* AAA in the default themes would flatten the visual hierarchy, and
-  the high contrast setting exists for users who need more.
+  the high contrast setting exists for users who need more. A grey checked
+  only against the page can fall below 4.5:1 as soon as its row lights up.
 - **Reduced motion is respected:** when the operating system is set to
   reduce motion, nothing slides, fades or spins.
 - **Supported browsers:** Firefox, the browser on the ISO, and current
@@ -678,7 +677,6 @@ Then try it with the keyboard alone, with a screen reader, and at 400% zoom.
 
 [1.3.1]: https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html "Info and Relationships"
 [1.3.2]: https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html "Meaningful Sequence"
-[1.3.3]: https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html "Sensory Characteristics"
 [1.3.4]: https://www.w3.org/WAI/WCAG22/Understanding/orientation.html "Orientation"
 [1.4.1]: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html "Use of Color"
 [1.4.3]: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html "Contrast (Minimum)"
@@ -691,15 +689,11 @@ Then try it with the keyboard alone, with a screen reader, and at 400% zoom.
 [2.3.3]: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html "Animation from Interactions (AAA)"
 [2.4.2]: https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html "Page Titled"
 [2.4.3]: https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html "Focus Order"
-[2.4.4]: https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html "Link Purpose (In Context)"
 [2.4.6]: https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html "Headings and Labels"
 [2.4.11]: https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html "Focus Not Obscured (Minimum)"
 [2.5.3]: https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html "Label in Name"
-[3.1.2]: https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html "Language of Parts"
 [3.2.2]: https://www.w3.org/WAI/WCAG22/Understanding/on-input.html "On Input"
-[3.3.1]: https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html "Error Identification"
 [3.3.2]: https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html "Labels or Instructions"
-[3.3.3]: https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html "Error Suggestion"
 [3.3.4]: https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html "Error Prevention (Legal, Financial, Data)"
 [4.1.2]: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html "Name, Role, Value"
 [4.1.3]: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html "Status Messages"
@@ -711,14 +705,12 @@ Then try it with the keyboard alone, with a screen reader, and at 400% zoom.
 [ss-listings]: https://www.sarasoueidan.com/blog/keyboard-friendlier-article-listings/ "Optimizing keyboard navigation using tabindex and ARIA"
 [ss-live-1]: https://www.sarasoueidan.com/blog/accessible-notifications-with-aria-live-regions-part-1/ "Accessible notifications with ARIA Live Regions (Part 1)"
 [ss-live-2]: https://www.sarasoueidan.com/blog/accessible-notifications-with-aria-live-regions-part-2/ "Accessible notifications with ARIA Live Regions (Part 2)"
-[ss-labels]: https://www.sarasoueidan.com/blog/accessible-text-labels/ "Accessible Text Labels For All"
 [pf-alert]: https://www.patternfly.org/components/alert/design-guidelines "PatternFly Alert design guidelines"
 [pf-breadcrumb]: https://www.patternfly.org/components/breadcrumb/design-guidelines "PatternFly Breadcrumb design guidelines"
 [pf-dropdown]: https://www.patternfly.org/components/menus/dropdown/design-guidelines "PatternFly Dropdown design guidelines"
 [pf-empty-state]: https://www.patternfly.org/components/empty-state/design-guidelines "PatternFly Empty state design guidelines"
 [pf-label]: https://www.patternfly.org/components/label/design-guidelines "PatternFly Label design guidelines"
 [pf-modal]: https://www.patternfly.org/components/modal/design-guidelines "PatternFly Modal design guidelines"
-[pf-punctuation]: https://www.patternfly.org/content-design/grammar/punctuation "PatternFly Punctuation"
 [pf-tooltip]: https://www.patternfly.org/components/tooltip/design-guidelines "PatternFly Tooltip design guidelines"
 [govuk-autocomplete]: https://github.com/alphagov/accessible-autocomplete "GOV.UK accessible-autocomplete"
 [mui-autocomplete]: https://mui.com/material-ui/api/autocomplete/#autocomplete-prop-clearOnBlur "MUI Autocomplete clearOnBlur"

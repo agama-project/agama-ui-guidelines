@@ -68,6 +68,12 @@ one that best suits an installer and the people using it.
   password typed with the wrong keyboard layout fails.
 - An h1 inside the breadcrumb's navigation landmark, since the page title is
   the breadcrumb's last item.
+- Which pages get a description line under the header. Ideally all of them:
+  perhaps always on general pages, and on forms only when the title alone
+  doesn't say what the page is about. It needs research before it becomes a
+  rule, together with how descriptions look, which
+  [#4373](https://github.com/agama-project/agama/pull/4373) left for a later
+  change.
 - Where an area's own tools go, such as storage's device connections (iSCSI,
   zFCP, DASD): in a menu on the right side of the header, as the Storage page
   does, or in a breadcrumb menu like the ones discussed in
