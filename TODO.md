@@ -62,9 +62,11 @@ Claims in the guidelines that still need checking.
   toggle an expandable section" and "Enter in a dialog's field submits the
   dialog, unless the field uses Enter itself" (structure, Keyboard and
   focus): check the code follows them.
-- [ ] "A form that stays open after saving tells 'saved' apart from 'nothing
-  changed'" and "Recomputing part of a form keeps the old content on screen"
-  (structure, Feedback): check the code follows them.
+- [ ] "Accept and Cancel both go back" (structure, Where actions go):
+  Registration still stays open after saving, pending the discussion
+  [Proposal: a Registration page like Software](https://github.com/agama-project/agama/discussions/4354).
+- [ ] "Recomputing part of a form keeps the old content on screen"
+  (structure, Feedback): check the code follows it.
 - [ ] "The header keeps the same height on every page" (structure, The
   header): check it, including the minimal layout's empty header.
 - [ ] "A control's accessible name includes its visible label, word for word"

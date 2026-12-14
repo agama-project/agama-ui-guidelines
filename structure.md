@@ -12,7 +12,8 @@ The shape of the interface, and the reason behind each part. It applies
 - [Pages](#pages): a standard or a minimal layout, one title per page with
   sections below it, and no Back button.
 - [Where actions go](#where-actions-go): each action sits next to what it
-  affects. Cancel never asks, and only writing to the disks asks to confirm.
+  affects. Accept and Cancel go back, Cancel never asks, and only writing to
+  the disks asks to confirm.
 - [Forms](#forms): a form sends its settings only when it is submitted.
 - [Pages, side panels and dialogs](#pages-side-panels-and-dialogs): chosen by
   what the user does. A side panel shows details next to the list, a dialog
@@ -154,7 +155,14 @@ title and a sentence on one side, the one thing to do on the other.
 | One item in a list | In that row's menu | Edit, Delete |
 | Nothing on this page, or rarely needed | "More options" in the header | Download logs |
 
-- **Cancel goes back, and never asks:** it already means "discard".
+- **Accept and Cancel both go back** to the page the user came from. When
+  there is no earlier page in the installer, such as after opening the form
+  from a link, they go up to the summary instead and replace the form in the
+  history, so Back does not return to it. No "saved" message: the page the
+  user lands on shows the saved values.
+  *Why:* once saved, the user is done with the form, and leaving it by hand
+  is one more step for nothing.
+- **Cancel never asks:** it already means "discard".
 - **Ask only before writing to the disks:** installing, or formatting a DASD
   now. The confirm button says what it does ("Format now") and uses the danger
   style.
@@ -306,7 +314,12 @@ Pick the control by the choice it offers:
 | One of hundreds | Searchable select |
 | Several free values | Multi-value text field |
 | Several from a known list | Multi-select |
-| One of two or three weighty options | Radios, each with its consequence on one line |
+| One of two or three weighty options, in a list that will not grow | Radios, each with its consequence on one line |
+
+*Why radios only for a list that will not grow:* radios show every option
+at once, so each new one makes the form longer. A list expected to grow,
+such as the encryption methods, is a dropdown from the start, with a short
+description under each option.
 
 How visible a field should be depends on how many people need it. Pick the
 first level that fits:
@@ -429,8 +442,9 @@ looking at": the page stays in use.
   on its own, it never holds the only copy of an error or the only way to do
   something. It stays at least five seconds, waits while the pointer or the
   focus is on it, and can be closed.
-- **A form that stays open after saving says so,** telling "saved" apart from
-  "nothing changed". The message goes away on the next edit.
+- **Saving shows no message.** The form goes back
+  ([Where actions go](#where-actions-go)), and the page it lands on shows the
+  saved values.
 - **Recomputing part of a form keeps the old content on screen.** Any loading
   stays inside that part.
 - **When a choice can't apply to an item, the item says what happens instead,
