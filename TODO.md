@@ -9,8 +9,8 @@ Added by the review against WCAG 2.2 AA and the APG. Each one stays here
 until the team agrees with it, or is removed from the pages if not.
 
 - [ ] Focus is never hidden behind other content (principles, 1).
-- [ ] A waiting button keeps the focus while it sends something, and can
-  still be focused while it waits for what it confirms (principles, 3).
+- [ ] A button keeps the focus while it sends something, and whatever is
+  shown unavailable can still be focused (principles, 3).
 - [ ] Both orientations work, and 320 wide is checked (principles, 9;
   structure, Screen sizes).
 - [ ] Tooltips show on focus, close with Escape, and use the control's name
