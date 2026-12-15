@@ -70,13 +70,17 @@ they offer something that cannot happen.
 - A button that sends something waits while it is being sent, and keeps the
   focus while it waits. A screen reader hears that it is waiting from the
   moment it starts, such as "Save, pending".
-- A dialog's confirm button may wait for the one thing it confirms, such as a
-  device picker's "Use…" until a device is picked.
+- A confirm button may wait for the one thing it confirms, such as a device
+  picker's "Use…" until a device is picked, or a text editor's "Apply" while
+  its text has errors (the editor checks it as it is typed).
 - An option in a set the user is already looking at, such as a menu or a
-  group of choices, may stay visible but unavailable *(playground)*. It keeps
-  focus and gives its reason in its own text. An option that never makes
-  sense is left out, and an action is never relabeled to say it can't be
-  done: "Delete" never becomes "Can't delete".
+  group of choices, may stay visible but unavailable *(playground)*. An
+  option that never makes sense is left out, and an action is never
+  relabeled to say it can't be done: "Delete" never becomes "Can't delete".
+
+Whatever these exceptions show while unavailable can still be focused and
+says why: in a hint tied to it and announced when it appears, or in its own
+text for an option. Nothing is taken out of keyboard reach.
 
 A form's submit button never waits for its fields, however short the form is.
 It stays available, and the attempt says what is missing or wrong.
