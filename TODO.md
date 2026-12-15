@@ -9,7 +9,8 @@ Added by the review against WCAG 2.2 AA and the APG. Each one stays here
 until the team agrees with it, or is removed from the pages if not.
 
 - [ ] Focus is never hidden behind other content (principles, 1).
-- [ ] A waiting button keeps the focus (principles, 3).
+- [ ] A waiting button keeps the focus while it sends something, and can
+  still be focused while it waits for what it confirms (principles, 3).
 - [ ] Both orientations work, and 320 wide is checked (principles, 9;
   structure, Screen sizes).
 - [ ] Tooltips show on focus, close with Escape, and use the control's name
@@ -137,6 +138,10 @@ Claims in the guidelines that still need checking.
   what it found about screen readers still needs trying with Orca.
 
 ## Changes in Agama
+
+- [ ] Keep the install button and the device selector's confirm button
+  focusable while they wait, with their hint tied to them
+  ([agama#4411](https://github.com/agama-project/agama/issues/4411)).
 
 - [ ] Make a failed submit reach screen readers. Today its alert is only
   scrolled into view: focus stays on the submit button and nothing is

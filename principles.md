@@ -70,8 +70,11 @@ they offer something that cannot happen.
 - A button that sends something waits while it is being sent, and keeps the
   focus while it waits. A screen reader hears that it is waiting from the
   moment it starts, such as "Save, pending".
-- A dialog's confirm button may wait for the one thing it confirms, such as a
-  device picker's "Use…" until a device is picked.
+- A confirm button may wait for the one thing it confirms, such as a device
+  picker's "Use…" until a device is picked, or a text editor's "Apply" while
+  its text has errors (the editor checks it as it is typed). It can still
+  be focused while it waits, and a hint next to it says why, tied to it and
+  announced when it appears.
 - An option in a set the user is already looking at, such as a menu or a
   group of choices, may stay visible but unavailable *(playground)*. It keeps
   focus and gives its reason in its own text. An option that never makes
