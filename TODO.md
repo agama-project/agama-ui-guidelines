@@ -78,6 +78,12 @@ Claims in the guidelines that still need checking.
 - [ ] "Inline styles only for computed one-off values" and "PatternFly utility
   classes come from its style modules" (guidelines, Styling): check the 21
   files with inline styles, and how utility classes are used.
+- [ ] "A field holding several values is still one Tab stop" (structure,
+  Keyboard and focus): check that screen readers announce the highlighted
+  value, with Firefox and Orca. In the list of typed entries, the text box
+  points at values it neither holds nor controls (WCAG 4.1.2).
+- [ ] The focus ring keeps 3:1 contrast on a value marked in red (structure,
+  Keyboard and focus; WCAG 1.4.11).
 - [ ] "High contrast is PatternFly's AAA theme" (structure, Appearance):
   check that PatternFly's high contrast theme does reach 7:1.
 - [ ] "The tooltip shows on hover and on keyboard focus, and Escape hides it"

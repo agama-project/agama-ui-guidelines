@@ -227,20 +227,62 @@ The rest of this section is about forms.
   screen reader reads it with the field. No examples that repeat the default
   value. Help that changes as the user types, such as "XFS will be used for
   /home", is read with the field too, not announced.
-- **An error takes the place of the help.** A field shows one message under
-  it: the help, or the error while there is one. When the help is the rule
-  that was broken, the help itself becomes the error. Each error stands on
-  its own, as [Words](words.md#agamas-own-rules) explains.
+- **An error takes the place of the help.** A field shows one line under
+  it: the help, or the error while there is one. When the broken rule is the
+  one the help shows, the error repeats it. Each error stands on its own, as
+  [Words](words.md#agamas-own-rules) explains.
   *Why:* stacked, the help and the error often say the same rule twice.
 
   ```text
-  Before submitting           With an error              The help was the rule
+  Before typing                With an error
 
-  Gateway                     Gateway                    Name
-  [               ]           [ 192.168.1     ]          [ my_host       ]
-  E.g., 192.168.1.1           (!) Must be an IPv4        (!) Use only letters,
-                                  address, like              digits, hyphens
-                                  192.168.1.1.               and dots.
+  Gateway                      Gateway
+  [                    ]       [ 192.168.1          ]
+  An IPv4 address, like        (!) An IPv4 address, like
+  192.168.1.1.                 192.168.1.1.
+  ```
+- **The help holds the one rule users most need,** on one line, so they see
+  it before typing. Pick it in this order: a rule that can't be guessed,
+  then one that is broken often, then one that costs the most to fix late.
+  The other rules show only when broken. A rule the field enforces on its
+  own, such as leaving out options that can't be picked, needs no words.
+  *Why:* a rule seen before typing saves a trip through an error, and one
+  line is read at a glance. A help that lists every rule is read by nobody.
+
+  ```text
+  Before typing                A character not allowed
+
+  Hostname                     Hostname
+  [                    ]       [ my_host            ]
+  Letters, digits, hyphens     (!) Letters, digits, hyphens and dots
+  and dots only.               only. Remove "_".
+
+  A rule the help doesn't show
+
+  Hostname
+  [ -myhost            ]
+  (!) Must begin and end with a letter or a digit.
+  ```
+
+  A rule that depends on other settings goes in the error, which names the
+  clash: "/home is already used by vda2."
+- **Every kind of field shows its errors** under it.
+  *Why:* an error that is never shown leaves a form that will not submit,
+  with no reason given.
+- **A field that holds a list of entries keeps the single line.** It shows
+  the error if there is one, otherwise the keys that apply where the focus
+  is, such as "Press Enter to add." while typing, and otherwise the help. A
+  wrong entry is marked on itself with an icon, not only in red, and the
+  line gives the rule and asks to fix or remove the marked entries.
+  *Why:* stacked instructions, help and merged errors left users unable to
+  tell which entry was wrong.
+
+  ```text
+  Several wrong
+
+  DNS servers
+  [ (!) 8.8 × ][ 1.1.1.1 × ][ (!) dns × ][          ]
+  (!) IP addresses, like 8.8.8.8. Fix or [remove all] the marked entries.
   ```
 - **Short facts go in place, not behind an info icon.** A tooltip on static
   text can't be reached with the keyboard. If an explanation needs a popover,
@@ -513,11 +555,16 @@ looking at": the page stays in use.
   *Why:* a highlighted first option, with the pointer elsewhere, looks as if
   the list were already pointing at it.
 - **An option in a list or a menu holds only text and icons.** A row that
-  needs its own buttons belongs in a grid, not in a list.
+  needs its own buttons belongs in a grid, not in a list. A shortcut for the
+  pointer, such as a remove mark on an entry, is fine when the keyboard has
+  its own way to do the same.
   *Why:* a button inside an option breaks moving through the list, with the
   keyboard and with a screen reader.
 - **A field holding several values is still one Tab stop.** The arrow keys
   reach the values.
+  *Why:* one way in, with the arrows inside, is what the ARIA Authoring
+  Practices recommend for [composite widgets][apg-keyboard], and Tab stays
+  free to leave the field.
 - **Enter and Space toggle an expandable section;** the arrow keys never do.
   An expandable section is a button that shows or hides the content below
   it, PatternFly's
@@ -562,7 +609,8 @@ looking at": the page stays in use.
   and screen readers are told, either by announcing the alert or by moving
   focus to it.
 
-*Standards:* WCAG [2.1.2], [3.2.2], [4.1.3]; APG [Combobox], [Accordion].
+*Standards:* WCAG [2.1.1], [2.1.2], [2.4.3], [2.4.7], [3.2.2], [4.1.3]; APG
+[Combobox], [Accordion], [Keyboard interface][apg-keyboard].
 See also React Aria on [building a combobox][ra-combobox] and
 [list boxes][ra-listbox].
 
@@ -690,12 +738,14 @@ Then try it with the keyboard alone, with a screen reader, and at 400% zoom.
 [1.4.10]: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html "Reflow"
 [1.4.11]: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html "Non-text Contrast"
 [1.4.13]: https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html "Content on Hover or Focus"
+[2.1.1]: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html "Keyboard"
 [2.1.2]: https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html "No Keyboard Trap"
 [2.2.1]: https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html "Timing Adjustable"
 [2.3.3]: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html "Animation from Interactions (AAA)"
 [2.4.2]: https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html "Page Titled"
 [2.4.3]: https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html "Focus Order"
 [2.4.6]: https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html "Headings and Labels"
+[2.4.7]: https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html "Focus Visible"
 [2.4.11]: https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html "Focus Not Obscured (Minimum)"
 [2.5.3]: https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html "Label in Name"
 [3.2.2]: https://www.w3.org/WAI/WCAG22/Understanding/on-input.html "On Input"
@@ -705,6 +755,7 @@ Then try it with the keyboard alone, with a screen reader, and at 400% zoom.
 [4.1.3]: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html "Status Messages"
 [Accordion]: https://www.w3.org/WAI/ARIA/apg/patterns/accordion/
 [Alert dialog]: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
+[apg-keyboard]: https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#kbd_general_within "APG: Keyboard navigation inside components"
 [Combobox]: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 [Dialog (Modal)]: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 [ss-icons]: https://www.sarasoueidan.com/blog/accessible-icon-buttons/ "Accessible Icon Buttons"

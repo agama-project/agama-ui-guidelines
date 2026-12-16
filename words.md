@@ -89,25 +89,55 @@ plainer word lacks. So Agama names what actually happens instead:
   next to it, and are tied to it so a screen reader reads them with the
   field. An error takes the place of the help
   ([Forms](structure.md#forms)), so it has to stand on its own:
-  - **Start with what the value must be,** without naming the field: "Must
-    be 64 characters or fewer.", "Must not have two dots in a row."
+  - **A rule the help shows is one phrase, used in the help and again in
+    the error,** followed by the fix when one can be named: "An IPv4
+    address, like 192.168.1.1.", "From 0 to 4094.", 'Letters, digits and
+    dots only. Remove ":".'. Up to three characters are named, in the order
+    typed, and a space is "Remove the spaces.".
+    *Why:* the help is gone once the error replaces it, so the rule comes
+    back, and the fix names exactly what to change. One phrase means one
+    translation, and "Remove" is the same everywhere. The fix is text, not
+    a link: only the user knows what a character should become.
+  - **A rule the help doesn't show starts with "Must",** without naming the
+    field: "Must begin and end with a letter or a digit.", "Must match the
+    password.". A length still gets its fix: "Up to 12 characters. Remove at
+    least 2."
     *Why:* the error always sits under its field and is read after its
     label. GOV.UK starts its errors with the field name because they also
     show in a summary at the top of the page, far from the fields.
-  - **An empty field says "Must not be empty.",** a single value or a list
-    alike. It reads like the other errors and also covers a value cleared on
-    purpose. "(optional)" already marks what may stay empty.
-  - **No "valid" or "invalid":** "Must be an IPv6 address.", not "Must be a
-    valid IPv6 address.".
+  - **An empty field says what to do,** one string for each kind of field:
+    "Enter a value." for a typed field, "Select an option." for a choice,
+    "Add at least one entry." for a typed list, "Select at least one
+    option." for several choices. Never "is required": "(optional)" already
+    marks what may stay empty, and the help was on screen while the field
+    was empty.
+    *Why:* it ends in an action, like "Remove …", and follows GOV.UK's
+    "Enter …". GOV.UK names the thing to enter because its errors also show
+    in a summary away from the field. Ours sit under the field, so the field
+    already says what the value is.
+  - **No "valid" or "invalid":** "An IPv6 address.", not "A valid IPv6
+    address.".
     *Why:* a value that is not a valid IPv6 address is not an IPv6 address
     at all, so the word adds nothing.
-  - **A format error shows an example,** the one the help had: "Must be a
-    size with a unit, like 20 GiB."
+  - **A format gets an example when one helps,** after "like", as part of
+    the rule: "A size with a unit, like 20 GiB.". No separate "E.g." line.
   - **One rule per message,** no "X, or Y" combinations, so each message
-    names only what the user did.
-  - **Limits name the allowed value:** "Must be 64 characters or fewer.",
-    "Must be between 4 and 30 seconds."
-  - **A full sentence, with a period.**
+    names only what the user did. When several rules are broken, the one
+    about characters comes first, since fixing it may fix the length too.
+  - **Limits name the allowed value:** a length gets the fix, "Up to 12
+    characters. Remove at least 2.". A number out of range has none to name:
+    "From 4 to 30 seconds.".
+    *Why "Remove at least 2":* "Remove 2." alone reads as "delete the digit
+    2". "Now 14" makes the user do the subtraction. "2 too many", as GOV.UK's
+    character count says it, is short but cryptic.
+  - **Rules are short sentences,** such as "Letters, digits and dots only."
+    or "Up to 12 characters.", in the help and in the error alike.
+  - **One line, with a period:** the help and each error fit on one line
+    under the field at the usual width. Every message ends in a period, as
+    SUSE [ends its sentences][suse-sentence-end].
+    *Why:* a message that fits on one line is read at a glance. On a phone,
+    in a narrow panel or at 400% zoom, a line wraps, and that is fine: the
+    message stays the same.
 
   The label, the help and the errors use the same word.
 - **A control's accessible name includes its visible label, word for word,**
@@ -136,8 +166,25 @@ plainer word lacks. So Agama names what actually happens instead:
 - **Sentence case.** Whole sentences, never stitched together from pieces.
 - **Titles don't end in a period.** Headings, dialog titles and alert titles
   alike. A question mark stays when it matters.
-- **A note for translators on every string:** what it is, and where it shows
-  up.
+- **A note for translators only when the string needs one:** when the
+  English leaves something unsaid that the translator can't tell from the
+  string itself. "Cancel" or "Enter a value." needs none. When there is a
+  note, it takes one or two plain sentences:
+  - **Say what the reader must understand, not which words to use.** For
+    "Letters, digits, hyphens, underscores and dots only.", where only a to
+    z is accepted: "Only the English letters a to z: no accents, no ñ or ç.
+    Make that clear in your language." A Spanish translator can then write
+    "Letras sin tildes ni eñes".
+  - **Say what each placeholder holds,** with an example: for 'Remove %s.',
+    "%s is the characters to remove, already in quotes and joined, like ":"
+    and "#"."
+  - **Name the limits that apply:** "Keep it to one line." for a help or an
+    error.
+
+  *Why:* translators see one string at a time, without the screen around
+  it, so some strings need context. Most don't, and a note on every string
+  fills the code with comments nobody needs, which hides the few that
+  matter.
 - **A string freeze is never dodged by reusing a string from another
   context.** A string is reused only where it means the same thing in the
   same place. New text waits, tracked as a follow-up, and strings that will be
@@ -146,7 +193,9 @@ plainer word lacks. So Agama names what actually happens instead:
 *Standards:* WCAG [1.3.3], [2.4.4], [2.5.3], [3.1.2], [3.3.1], [3.3.3];
 SUSE style guide [Biases and inclusiveness][suse-bias],
 [Capitalization of headings and titles][suse-capitalization] and
-[User interface items][suse-ui]; PatternFly [Punctuation][pf-punctuation].
+[User interface items][suse-ui] and
+[End of sentence punctuation][suse-sentence-end]; PatternFly
+[Punctuation][pf-punctuation].
 See also Sara Soueidan on [text labels][ss-labels]; GOV.UK on
 [writing for user interfaces][govuk-ui-writing] and [numbers][govuk-numbers];
 and the GOV.UK Design System on [error messages][govuk-error-message].
@@ -170,3 +219,4 @@ and the GOV.UK Design System on [error messages][govuk-error-message].
 [suse-capitalization]: https://documentation.suse.com/style/current/html/style-guide-db/sec-language.html#sec-capitalization "SUSE Documentation Style Guide: Capitalization of headings and titles"
 [suse-style]: https://documentation.suse.com/style/current/html/style-guide-db/index.html "SUSE Documentation Style Guide"
 [suse-ui]: https://documentation.suse.com/style/current/html/style-guide-db/sec-language.html#sec-ui-item-language "SUSE Documentation Style Guide: User interface items"
+[suse-sentence-end]: https://documentation.suse.com/style/current/html/style-guide-db/sec-language.html#sec-end-sentence "SUSE Documentation Style Guide: End of sentence punctuation"
