@@ -70,6 +70,18 @@ plainer word lacks. So Agama names what actually happens instead:
 - **Controls instruct, reports describe:** "Delete" on the button, "To be
   deleted" in the report, never worded as already done. Each act has one verb
   and one noun everywhere ("actions", never "changes").
+- **What to enter is in the present tense; what a choice will do is in the
+  future.** A hint that gives the format, a rule or an example uses the
+  present tense. A text that tells what happens because of a choice, to the
+  disks, the data or the installed system, uses "will". For example,
+  "Letters, digits, hyphens and dots only." or "Like /home, /var/lib or
+  swap.", but "All disk content will be deleted." or "The Trusted Platform
+  Module (TPM) will verify the integrity of the system on each boot…".
+  *Why:* nothing happens until the installation starts or the user confirms;
+  every screen edits a plan. "Will" tells the user a consequence is planned,
+  not done yet, which matters most when it deletes data or runs later on the
+  installed system. A rule for what to enter has no consequence, so the
+  present tense is enough.
 - **A link is named after where it goes,** not after what it reports: "Go to
   storage settings" on an alert about storage, not "Invalid settings". Danger
   color goes on the statement, not on the link.
