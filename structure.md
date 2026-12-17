@@ -257,7 +257,7 @@ The rest of this section is about forms.
   Letters, digits, hyphens     (!) Letters, digits, hyphens and dots
   and dots only.               only. Remove "_".
 
-  A rule the help doesn't show
+  A rarely broken rule, left out of the help
 
   Hostname
   [ -myhost            ]

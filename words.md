@@ -110,14 +110,15 @@ plainer word lacks. So Agama names what actually happens instead:
     back, and the fix names exactly what to change. One phrase means one
     translation, and "Remove" is the same everywhere. The fix is text, not
     a link: only the user knows what a character should become.
-  - **A rule the help doesn't show starts with "Must",** without naming the
-    field: "Must begin and end with a letter or a digit.", "Must match the
+  - **A rule left out of the help, because users rarely break it, starts
+    with "Must",** without naming the field: "Must begin and end with a letter or a digit.", "Must match the
     password.". A length still gets its fix: "Up to 12 characters. Remove at
     least 2."
     *Why:* the error always sits under its field and is read after its
     label. GOV.UK starts its errors with the field name because they also
     show in a summary at the top of the page, far from the fields.
-  - **An empty field says what to do,** one string for each kind of field:
+  - **A required field left empty gets, on submit, an error that says what
+    to do,** one string for each kind of field:
     "Enter a value." for a typed field, "Select an option." for a choice,
     "Add at least one entry." for a typed list, "Select at least one
     option." for several choices. Never "is required": "(optional)" already
