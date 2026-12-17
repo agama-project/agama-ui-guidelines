@@ -117,17 +117,19 @@ plainer word lacks. So Agama names what actually happens instead:
     *Why:* the error always sits under its field and is read after its
     label. GOV.UK starts its errors with the field name because they also
     show in a summary at the top of the page, far from the fields.
-  - **A required field left empty gets, on submit, an error that says what
-    to do,** one string for each kind of field:
-    "Enter a value." for a typed field, "Select an option." for a choice,
-    "Add at least one entry." for a typed list, "Select at least one
-    option." for several choices. Never "is required": "(optional)" already
-    marks what may stay empty, and the help was on screen while the field
-    was empty.
-    *Why:* it ends in an action, like "Remove …", and follows GOV.UK's
-    "Enter …". GOV.UK names the thing to enter because its errors also show
-    in a summary away from the field. Ours sit under the field, so the field
-    already says what the value is.
+  - **When a required field is still empty on submit, its error says what
+    to do:** "Enter a value." for a typed field, "Select an option." for a
+    choice, "Add at least one entry." for a typed list, "Select at least
+    one option." for several choices. Never "is required".
+    *Why:* the user tried to go on without it, so the error points at the
+    field and says what's missing. As a help, the same words would tell
+    nothing new: every field without "(optional)" needs a value. "Is
+    required" is vague: it states a fact without saying what to do, and it
+    tells the user nothing new either, since "(optional)" already marks the
+    only fields that may stay empty. "Enter a value." ends in an action, like
+    "Remove …", and follows GOV.UK's "Enter …". GOV.UK names the thing to
+    enter because its errors also show in a summary away from the field.
+    Ours sit under the field, so the field already says what the value is.
   - **No "valid" or "invalid":** "An IPv6 address.", not "A valid IPv6
     address.".
     *Why:* a value that is not a valid IPv6 address is not an IPv6 address

@@ -241,6 +241,9 @@ The rest of this section is about forms.
   An IPv4 address, like        (!) An IPv4 address, like
   192.168.1.1.                 192.168.1.1.
   ```
+- **A field has a help only when it needs one:** when it expects something
+  its label doesn't say, such as a format, a range or the characters
+  allowed. A field with nothing to add to its label has no help.
 - **The help holds the one rule users most need,** on one line, so they see
   it before typing. Pick it in this order: a rule that can't be guessed,
   then one that is broken often, then one that costs the most to fix late.
