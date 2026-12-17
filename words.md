@@ -159,6 +159,16 @@ plainer word lacks. So Agama names what actually happens instead:
 - **Plain words, not symbols or internals.** "At least 5 GiB", not "≥". No
   internal names ("space policy"). Outcomes rather than mechanisms. Never
   "the control below".
+- **A range is written in words, not with a dash:** "From 4 to 30 seconds.",
+  not "4-30 seconds".
+  *Why:* screen readers read a dash in a range badly. In Agama's own
+  installer, Orca with eSpeak NG reads "0–4094" (en dash) as `zero four
+  thousand ninety-four`, one number, and "4-30" as `four dash thirty`. "From 4
+  to 30" reads as written. CSUN's Universal Design Center [found the
+  same][csun-dashes]: "May 14-20, 2022" is read as `May 1420, 2022`. The range
+  also has to read on its own when it's reused as the error, and words can be
+  translated where a dash can't. GOV.UK's [style guide][govuk-dates] says the
+  same: "use 'to' in date ranges and not hyphens, en rules or em dashes".
 - **Simplified English in labels and actions, full sentences in
   explanations.** Buttons, menu entries, column headers and table cells drop
   the words that carry no meaning, such as articles: "Add connection", not
@@ -218,6 +228,8 @@ and the GOV.UK Design System on [error messages][govuk-error-message].
 [3.1.2]: https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html "Language of Parts"
 [3.3.1]: https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html "Error Identification"
 [3.3.3]: https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html "Error Suggestion"
+[csun-dashes]: https://news.csun.edu/accessibility/accessibility-tip-on-dashes-and-hyphens/ "CSUN: Accessibility tip on dashes and hyphens"
+[govuk-dates]: https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/#dates "GOV.UK A to Z style guide: Dates"
 [govuk-error-message]: https://design-system.service.gov.uk/components/error-message/ "GOV.UK Design System: Error message"
 [govuk-numbers]: https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/#numbers "GOV.UK A to Z style guide: Numbers"
 [govuk-ui-writing]: https://www.gov.uk/service-manual/design/writing-for-user-interfaces "GOV.UK Service Manual: Writing for user interfaces"
