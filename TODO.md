@@ -197,6 +197,11 @@ Claims in the guidelines that still need checking.
   finds, among others, the iSCSI forms, the WiFi connection form, the
   software patterns form and several storage settings pages (boot,
   encryption, LVM, space policy). Make the full list first.
+- [ ] Make the configuration editor
+  ([#4138](https://github.com/agama-project/agama/pull/4138)) follow the rules
+  about newer data: keep the text it was opened with, read it from the shared
+  query, and find a notice that says what each choice does. Then drop
+  *(planned)* from the rule about that notice (structure, Feedback).
 - [ ] Once the ESLint `translated-prop` rule lands, mention it in the
   Translations section of guidelines.md.
 - [ ] Drop the final period from "Could not authenticate against the server.",

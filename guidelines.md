@@ -12,6 +12,8 @@ looked up afterwards.
   `TranslatedString`, and code uses the words the UI shows.
 - [Styling](#styling): `agm-` classes, PatternFly restyled through its
   tokens, logical properties.
+- [Server data](#server-data): read from the shared queries, and loaded again
+  by mounting the component again.
 - [Components worth reading first](#components-worth-reading-first): where
   the TSDoc explains a pattern.
 - [Tools](#tools): checking contrast.
@@ -49,6 +51,25 @@ looked up afterwards.
 - **Logical properties, not left and right,** so layouts flip for right to
   left languages.
 - **PatternFly utility classes are imported from its style modules.**
+
+## Server data
+
+- **Components read server data from the shared queries,** not with requests
+  of their own. The queries already refresh when the server reports a change.
+  A component listens to events itself only for what no query holds, such as
+  the progress of a DASD format.
+- **What the user opened to edit keeps the data it was opened with.** Forms do
+  it with [`withFrozenQuery`][frozen-query].
+- **To start again with the newer data, mount the component again** with a new
+  [`key`][react-key], instead of resetting its state piece by piece.
+- **`useImperativeHandle` is only for what props can't express,** such as
+  focusing or scrolling, as [React recommends][react-handle]. Needing it for
+  anything else usually means that some state, or some part of the UI, is in
+  the wrong place.
+
+[frozen-query]: https://github.com/agama-project/agama/blob/master/web/src/components/form/conventions.md#withfrozenquery
+[react-key]: https://react.dev/learn/preserving-and-resetting-state#option-2-resetting-state-with-a-key
+[react-handle]: https://react.dev/reference/react/useImperativeHandle
 
 ## Components worth reading first
 

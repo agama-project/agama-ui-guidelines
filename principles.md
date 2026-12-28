@@ -104,12 +104,17 @@ disorienting for everyone, and more so for screen reader users.
 ## 5. Never lose what the user did
 
 Typed text survives switching options. A deliberate choice is never overridden
-by a default, or by a later choice about something else. Changes from the
-server never overwrite a form being edited. The view survives a reload, the
-Back button and a shared link.
+by a default, or by a later choice about something else. The view survives a
+reload, the Back button and a shared link.
+
+Changes from the server never replace what the user opened to edit, not even
+when nothing was edited yet: the user decides when to load them. Pages that
+only show the current state keep updating on their own.
 
 *Why:* redoing work the installer threw away is the fastest way to lose a
-user's trust.
+user's trust. And when nothing was edited, a text that changes on its own is
+still a surprise: the user may be reading it or copying from it, and may not
+notice that something else is changing the configuration.
 
 *Standards:* WCAG [3.3.7].
 

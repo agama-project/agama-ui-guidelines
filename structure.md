@@ -447,6 +447,12 @@ looking at": the page stays in use.
   saved values.
 - **Recomputing part of a form keeps the old content on screen.** Any loading
   stays inside that part.
+- **A notice about newer data says what each choice does** *(planned)*:
+  loading it discards the edits, and applying without loading it replaces the
+  newer data. Both are told as plain facts, without inviting to the risky one.
+  With no edits, it doesn't mention discarding them.
+  *Why:* a user who only reads about one of the losses can cause the other
+  without knowing.
 - **When a choice can't apply to an item, the item says what happens instead,
   and why** *(playground)*. Never the outcome alone, which would look like the
   user's own choice. After picking "Shrink" for all partitions of a disk:
