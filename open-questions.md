@@ -34,6 +34,13 @@ one that best suits an installer and the people using it.
   Cancel: another link, a changed URL, closing the tab. Wanted, and React
   Router's navigation blocking may make it possible. Changing the view of the
   same page, such as a filter or the sort order, must never ask.
+- Telling the user that something changed on the server while a form is open.
+  Forms keep the data they were opened with, but say nothing today. The
+  configuration editor
+  ([#4138](https://github.com/agama-project/agama/pull/4138)) may set the
+  pattern.
+- Letting the user see the newer data before choosing between loading it and
+  keeping their own.
 - Whether every control that opens a dialog should be announced as opening
   one. Only the header's language and keyboard buttons are today.
 - The width at which the side panel stops covering the page and sits next to
